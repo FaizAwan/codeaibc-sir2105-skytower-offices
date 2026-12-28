@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkyTower Offices — Coworking in Riyadh | مكاتب سكاي تاور</title>
+<meta name="description" content="Luxury coworking and private offices above Riyadh. Calculate your desk, term and monthly rent in SAR, live.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Playfair+Display:ital,wght@1,400;1,500;1,600&family=Inter:wght@300;400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="nav">
+  <a class="brand" href="#top">SKY<span>TOWER</span><em>offices · الرياض</em></a>
+  <nav id="nav-links">
+    <a href="#spaces">Spaces</a><a href="#calculator">Calculator</a><a href="#addons">Add-ons</a><a href="#story">The Tower</a><a href="#enquire">Enquire</a>
+  </nav>
+  <div class="nav-actions">
+    <button id="cart-btn" aria-label="Open add-ons cart">Add-ons <span id="cart-badge">0</span></button>
+    <button id="burger" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<div class="hero-pin" id="top">
+  <section class="hero" id="hero">
+    <img class="hero-img" id="hero-img" src="assets/hero.jpg" alt="Riyadh skyline at night with Kingdom Centre">
+    <div class="hero-shade" id="hero-shade"></div>
+    <div class="hero-text" id="hero-text">
+      <p class="eyebrow">King Fahd Road · Riyadh · <span class="ar">الرياض</span></p>
+      <h1>WORK ABOVE<br>THE CITY, <em>in quiet luxury.</em></h1>
+      <p class="hero-sub">Hot desks, dedicated desks and private suites on the 33rd floor — priced live, in Saudi riyals, with no surprises.</p>
+      <div class="hero-btns">
+        <a href="#calculator" class="btn gold">Calculate my rent</a>
+        <a href="#spaces" class="btn ghost">Explore spaces</a>
+      </div>
+    </div>
+    <div class="hero-meta" id="hero-meta"><span>Floor 33</span><span>24/7 access</span><span>From SAR 950 / desk</span></div>
+  </section>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  <span>Private suites</span><i>◆</i><span>Boardrooms</span><i>◆</i><span>24/7 access</span><i>◆</i><span>King Fahd Road</span><i>◆</i><span class="ar">مكاتب فاخرة</span><i>◆</i>
+  <span>Private suites</span><i>◆</i><span>Boardrooms</span><i>◆</i><span>24/7 access</span><i>◆</i><span>King Fahd Road</span><i>◆</i><span class="ar">مكاتب فاخرة</span><i>◆</i>
+</div></div>
+
+<section class="spaces" id="spaces">
+  <div class="sec-head row reveal">
+    <div>
+      <p class="eyebrow">Office Types · <span class="ar">أنواع المكاتب</span></p>
+      <h2>CHOOSE YOUR <em>altitude.</em></h2>
+    </div>
+    <div class="rail-btns">
+      <button id="rail-prev" aria-label="Previous spaces">←</button>
+      <button id="rail-next" aria-label="Next spaces">→</button>
+    </div>
+  </div>
+  <div class="rail" id="rail"></div>
+  <p class="rail-hint">Drag or use the arrows · Demo prices in SAR</p>
+</section>
+
+<section class="calculator" id="calculator">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Space Calculator · <span class="ar">حاسبة المساحة</span></p>
+    <h2>YOUR RENT, <em>calculated live.</em></h2>
+    <p>Pick a space, set your desks and term — the monthly rent and total update instantly. Longer terms save more.</p>
+  </div>
+  <div class="calc-grid">
+    <div class="calc-left reveal">
+      <p class="field-label">1 · Office type</p>
+      <div class="type-cards" id="type-cards" role="radiogroup" aria-label="Office type"></div>
+      <p class="field-label">2 · How many desks?</p>
+      <div class="desk-row">
+        <button class="stepper" id="desk-minus" aria-label="One desk less">−</button>
+        <div class="desk-count"><strong id="desk-count">4</strong><span>desks</span></div>
+        <button class="stepper" id="desk-plus" aria-label="One desk more">+</button>
+      </div>
+      <input type="range" id="desk-slider" min="1" max="50" value="4" aria-label="Number of desks">
+      <div class="slider-scale"><span>1</span><span>25</span><span>50</span></div>
+      <p class="field-label">3 · Term length</p>
+      <div class="term-row" id="term-row" role="radiogroup" aria-label="Term length">
+        <button class="term" data-months="1">1 month<small>standard rate</small></button>
+        <button class="term active" data-months="6">6 months<small>save 10%</small></button>
+        <button class="term" data-months="12">12 months<small>save 18%</small></button>
+      </div>
+      <p class="helper" id="calc-helper"></p>
+    </div>
+    <aside class="summary reveal" aria-live="polite">
+      <p class="eyebrow">Your summary · <span class="ar">ملخصك</span></p>
+      <h3 id="sum-type">Dedicated Desk</h3>
+      <div class="sum-row"><span id="sum-desks">4 desks × SAR 1,650</span><strong id="sum-base">SAR 6,600</strong></div>
+      <div class="sum-row"><span id="sum-disc-label">6-month term discount (10%)</span><strong class="save" id="sum-disc">− SAR 660</strong></div>
+      <div class="sum-row"><span>Add-ons selected</span><strong id="sum-addons">SAR 0</strong></div>
+      <div class="sum-divider"></div>
+      <div class="sum-row big"><span>Monthly rent</span><strong id="sum-monthly">SAR 5,940</strong></div>
+      <div class="sum-row"><span id="sum-total-label">Total for 6 months</span><strong id="sum-total">SAR 35,640</strong></div>
+      <p class="sum-note" id="sum-note"></p>
+      <button class="btn gold full" id="enquire-btn">Send enquiry on WhatsApp</button>
+      <p class="demo-note">Demo prices in SAR, excluding VAT. Final quote is confirmed by the SkyTower team.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="addons" id="addons">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Add-ons · <span class="ar">إضافات</span></p>
+    <h2>FINISH THE <em>working day.</em></h2>
+    <p>Add meeting hours, parking or a locker. They join your enquiry automatically.</p>
+  </div>
+  <div class="addon-grid" id="addon-grid"></div>
+</section>
+
+<section class="story" id="story">
+  <div class="story-img reveal"><img src="assets/reception.jpg" alt="Marble reception lobby at SkyTower" loading="lazy"></div>
+  <div class="story-text reveal">
+    <p class="eyebrow">The Tower · <span class="ar">البرج</span></p>
+    <h2>THIRTY-THREE FLOORS<br><em>above the traffic.</em></h2>
+    <p>SkyTower sits on King Fahd Road, minutes from KAFD and the Diplomatic Quarter. Members get a staffed reception, Arabic coffee on arrival, fibre internet and meeting rooms that look straight down the boulevard.</p>
+    <p>One monthly invoice covers rent, utilities, cleaning and community events — so your team can simply arrive and work.</p>
+    <div class="stats">
+      <div><strong>33</strong><span>floors up</span></div>
+      <div><strong>24/7</strong><span>member access</span></div>
+      <div><strong>140+</strong><span>companies inside</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery">
+  <figure class="reveal"><img src="assets/lounge.jpg" alt="Members lounge" loading="lazy"><figcaption>The members' lounge</figcaption></figure>
+  <figure class="reveal"><img src="assets/cafe.jpg" alt="Coworking café bar" loading="lazy"><figcaption>Café &amp; majlis corner</figcaption></figure>
+  <figure class="reveal"><img src="assets/focus.jpg" alt="Focus phone booth" loading="lazy"><figcaption>Focus booths</figcaption></figure>
+</section>
+
+<section class="enquire" id="enquire">
+  <img class="enquire-bg" src="assets/boardroom.jpg" alt="" loading="lazy">
+  <div class="enquire-shade"></div>
+  <div class="enquire-inner reveal">
+    <p class="eyebrow">Enquire · <span class="ar">استفسر الآن</span></p>
+    <h2>SEE THE VIEW <em>for yourself.</em></h2>
+    <p>Book a tour or send your calculated space straight to our team on WhatsApp. We reply within one working day.</p>
+    <div class="hero-btns">
+      <button class="btn gold" id="enquire-btn-2">WhatsApp enquiry</button>
+      <a class="btn ghost" href="mailto:aibcsuleman2105@gmail.com">Email the team</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-brand">SKYTOWER <em>offices</em></div>
+  <div class="foot-grid">
+    <div><h4>Visit</h4><p>Floor 33, SkyTower<br>King Fahd Road, Riyadh<br>Saudi Arabia</p></div>
+    <div><h4>Contact</h4><p><a href="mailto:aibcsuleman2105@gmail.com">aibcsuleman2105@gmail.com</a><br><a href="https://wa.me/923012481127" target="_blank" rel="noopener">WhatsApp +92 301 2481127</a></p></div>
+    <div><h4>Spaces</h4><p><a href="#spaces">Hot Desk</a><br><a href="#spaces">Dedicated Desk</a><br><a href="#spaces">Private Suite</a></p></div>
+    <div><h4>Hours</h4><p>Reception Sun–Thu<br>8:00 – 20:00<br>Members 24/7</p></div>
+  </div>
+  <p class="foot-note">© 2026 SkyTower Offices, Riyadh · Demo website — all prices are demo prices in SAR and availability is confirmed by the team.</p>
+</footer>
+
+<div class="drawer-overlay" id="drawer-overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Add-ons cart">
+  <div class="drawer-head"><h3>Your add-ons</h3><button id="drawer-close" aria-label="Close cart">✕</button></div>
+  <div id="drawer-items"></div>
+  <p class="drawer-empty" id="drawer-empty">No add-ons yet. Add meeting hours, parking or a locker.</p>
+  <div class="drawer-foot">
+    <div class="sum-row big"><span>Add-ons total</span><strong id="drawer-total">SAR 0</strong></div>
+    <button class="btn gold full" id="drawer-wa">Send enquiry with add-ons</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
